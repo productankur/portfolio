@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SamriddhiAI — Swadhaar FinAccess · AI Financial Planner Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1A1A1A;
+  --ink2:#3D3D3D;
+  --ink3:#6B6862;
+  --ink4:#9A968D;
+  --bg:#FAFAF8;
+  --white:#FFFFFF;
+  --border:#F0EDE6;
+  --border2:#E5E2DC;
+  --orange:#F5841F;
+  --orange-d:#D9650A;
+  --orange-bg:#FEF1E6;
+  --orange-border:#F9D5B0;
+  --orange-text:#A0480A;
+  --green:#1F7A52;
+  --green-bg:#EBF6F0;
+  --green-border:#B8E6CC;
+  --green-text:#1F7A52;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;font-size:15px}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:0 clamp(1rem,4vw,3rem);
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;
+}
+.nav-left{display:flex;align-items:center;gap:.75rem}
+.nav-brand{font-size:.9rem;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.nav-brand span{color:var(--orange)}
+.nav-sep{width:1px;height:18px;background:var(--border2)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.nav-tag{
+  font-size:.6875rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--orange-text);background:var(--orange-bg);
+  border:1px solid var(--orange-border);
+  padding:.275rem .75rem;border-radius:100px;
+}
+.nav-btn{
+  display:inline-flex;align-items:center;gap:.375rem;
+  font-size:.8rem;font-weight:500;color:var(--orange-text);
+  background:var(--orange-bg);border:1px solid var(--orange-border);
+  padding:.4rem .9rem;border-radius:8px;text-decoration:none;
+  transition:background .2s;
+}
+.nav-btn:hover{background:#F9D5B0}
+@media(max-width:480px){.nav-tag{display:none}}
+
+/* HERO */
+.hero{
+  background:var(--white);
+  padding:clamp(2.5rem,6vw,5rem) clamp(1rem,4vw,3rem) clamp(2rem,4vw,3.5rem);
+  border-bottom:1px solid var(--border);
+}
+.hero-inner{max-width:820px;margin:0 auto}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.6875rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;
+  padding:.3rem .8rem;border-radius:100px;
+}
+.badge-orange{color:var(--orange-text);background:var(--orange-bg);border:1px solid var(--orange-border)}
+.badge-green{color:var(--green-text);background:var(--green-bg);border:1px solid var(--green-border)}
+.badge-dark{color:#FAFAF8;background:var(--ink);border:1px solid var(--ink)}
+.badge-pulse::before{content:'';width:6px;height:6px;background:var(--orange);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2rem,5.5vw,3.5rem);
+  line-height:1.08;letter-spacing:-.025em;
+  color:var(--ink);margin-bottom:1.125rem;
+}
+h1 em{font-style:italic;color:var(--orange-d)}
+.hero-sub{
+  font-size:clamp(.9rem,1.6vw,1.0625rem);
+  color:var(--ink3);font-weight:300;
+  line-height:1.8;margin-bottom:2rem;max-width:640px;
+}
+.hero-meta{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border2);border-radius:14px;overflow:hidden;
+  background:var(--white);
+}
+.meta-item{padding:.875rem 1.125rem;border-right:1px solid var(--border2)}
+.meta-item:last-child{border-right:none}
+.meta-label{font-size:.5875rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:.3rem;display:block}
+.meta-value{font-size:1.5rem;font-weight:600;color:var(--orange);display:block;line-height:1}
+.meta-desc{font-size:.75rem;color:var(--ink3);margin-top:.2rem;display:block}
+@media(max-width:640px){
+  .hero-meta{grid-template-columns:1fr 1fr}
+  .meta-item{border-bottom:1px solid var(--border2)}
+  .meta-item:nth-child(even){border-right:none}
+  .meta-item:nth-last-child(-n+2){border-bottom:none}
+}
+
+/* SHARED */
+.section{padding:clamp(2rem,5vw,3.5rem) clamp(1rem,4vw,3rem)}
+.section-white{background:var(--white)}
+.section-grey{background:var(--bg)}
+.section-dark{background:var(--ink);color:var(--bg)}
+.inner{max-width:880px;margin:0 auto}
+.divider{height:1px;background:var(--border)}
+.eyebrow{font-size:.6875rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:.5rem}
+.eyebrow-dark{color:var(--orange-bg)}
+h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(1.375rem,2.8vw,2rem);
+  letter-spacing:-.018em;line-height:1.2;
+  color:var(--ink);margin-bottom:1rem;
+}
+h2.on-dark{color:var(--white)}
+h3{font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:.4rem}
+h3.on-dark{color:var(--white)}
+p.body{color:var(--ink3);font-size:.9375rem;line-height:1.8;font-weight:300;margin-bottom:.875rem}
+p.body:last-child{margin-bottom:0}
+p.body.on-dark{color:#C4C0B7}
+
+/* CARDS */
+.cards-grid{display:grid;gap:1rem}
+.cards-2{grid-template-columns:1fr 1fr}
+.cards-3{grid-template-columns:1fr 1fr 1fr}
+.cards-4{grid-template-columns:1fr 1fr 1fr 1fr}
+@media(max-width:720px){.cards-2,.cards-3,.cards-4{grid-template-columns:1fr}}
+@media(max-width:920px){.cards-4{grid-template-columns:1fr 1fr}}
+
+.info-card{
+  background:var(--bg);border:1px solid var(--border2);
+  border-radius:14px;padding:1.25rem 1.375rem;
+}
+.info-card.orange-tint{background:var(--orange-bg);border-color:var(--orange-border)}
+.info-card.green-tint{background:var(--green-bg);border-color:var(--green-border)}
+.info-card.dark-card{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1)}
+.card-icon{font-size:1.5rem;margin-bottom:.75rem}
+.card-label{font-size:.5875rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:.5rem;display:block}
+.card-label.on-dark{color:#7A766E}
+.card-title{font-size:.9375rem;font-weight:600;color:var(--ink);margin-bottom:.375rem}
+.card-title.on-dark{color:var(--white)}
+.info-card p{font-size:.875rem;color:var(--ink3);line-height:1.7;margin:0}
+.info-card p.on-dark{color:#C4C0B7}
+
+/* HIGHLIGHT STRIP */
+.highlight{
+  background:var(--orange-bg);
+  border:1px solid var(--orange-border);
+  border-radius:14px;padding:1.25rem 1.5rem;
+  margin-bottom:1.5rem;
+}
+.highlight p{font-size:.9375rem;color:var(--orange-text);line-height:1.75;margin:0}
+.highlight strong{color:var(--orange-d);font-weight:600}
+
+/* PIPELINE STEPS */
+.pipeline{display:flex;flex-direction:column;gap:0}
+.pipeline-step{
+  display:grid;grid-template-columns:48px 1fr;gap:1rem;
+  padding:1.25rem 0;border-bottom:1px solid var(--border);
+}
+.pipeline-step:last-child{border-bottom:none}
+.step-num{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--orange-bg);border:1.5px solid var(--orange-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:600;color:var(--orange-d);
+  flex-shrink:0;margin-top:.1rem;
+}
+.step-content h3{font-size:.9375rem;font-weight:600;color:var(--ink);margin-bottom:.25rem}
+.step-content p{font-size:.875rem;color:var(--ink3);line-height:1.7;margin:0}
+.step-tech{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+.tech-chip{
+  font-size:.6875rem;padding:.2rem .6rem;border-radius:6px;
+  background:var(--bg);border:1px solid var(--border2);
+  color:var(--ink3);font-family:monospace;
+}
+
+/* SCHEMA TABLE */
+.schema-table{width:100%;border-collapse:collapse;font-size:.875rem;margin-top:.75rem}
+.schema-table th{text-align:left;font-size:.625rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);padding:.5rem .75rem;border-bottom:1px solid var(--border2)}
+.schema-table td{padding:.6rem .75rem;border-bottom:1px solid var(--border);color:var(--ink3);vertical-align:top}
+.schema-table tr:last-child td{border-bottom:none}
+.schema-table td:first-child{font-family:monospace;font-size:.8125rem;color:var(--orange-d);font-weight:500}
+.schema-table td strong{color:var(--ink);font-weight:500}
+
+/* STAT STRIP */
+.stat-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border2);border-radius:14px;overflow:hidden;
+  border:1px solid var(--border2);margin:1.5rem 0;
+}
+.stat-cell{background:var(--white);padding:1.25rem 1.5rem;text-align:center}
+.stat-num{font-size:2rem;font-weight:600;color:var(--orange);font-family:'DM Serif Display',serif;display:block}
+.stat-label{font-size:.75rem;color:var(--ink3);margin-top:.2rem;display:block}
+@media(max-width:560px){.stat-strip{grid-template-columns:1fr}}
+
+/* AGENT CARDS */
+.agent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:720px){.agent-grid{grid-template-columns:1fr}}
+.agent-card{
+  border:1px solid var(--border2);border-radius:14px;
+  padding:1.25rem 1.375rem;background:var(--white);
+  position:relative;overflow:hidden;
+}
+.agent-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--orange);
+}
+.agent-badge{
+  display:inline-block;font-size:.625rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  background:var(--orange-bg);color:var(--orange-text);
+  border:1px solid var(--orange-border);
+  padding:.2rem .6rem;border-radius:100px;margin-bottom:.75rem;
+}
+.agent-card h3{font-size:.9375rem;font-weight:600;color:var(--ink);margin-bottom:.375rem}
+.agent-card p{font-size:.8125rem;color:var(--ink3);line-height:1.7}
+.agent-arrow{
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;color:var(--orange-border);
+  padding:.5rem 0;
+}
+
+/* PERSONA CARDS */
+.persona-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin-top:1rem}
+@media(max-width:900px){.persona-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.persona-grid{grid-template-columns:1fr}}
+.persona-card{
+  border:1px solid var(--border2);border-radius:12px;
+  padding:1rem 1.125rem;background:var(--white);
+  text-align:center;
+}
+.persona-emoji{font-size:1.5rem;margin-bottom:.5rem;display:block}
+.persona-name{font-size:.8125rem;font-weight:600;color:var(--ink);margin-bottom:.25rem}
+.persona-desc{font-size:.75rem;color:var(--ink3);line-height:1.6}
+
+/* SCREEN GALLERY */
+.screens-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.25rem}
+@media(max-width:720px){.screens-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.screens-grid{grid-template-columns:1fr}}
+.screen-card{border:1px solid var(--border2);border-radius:14px;overflow:hidden;background:var(--white)}
+.screen-img{
+  width:100%;aspect-ratio:9/16;
+  background:linear-gradient(135deg,var(--orange-bg) 0%,#F0EDE6 100%);
+  display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid var(--border);
+  font-size:.8125rem;color:var(--ink4);text-align:center;padding:1rem;
+}
+.screen-img img{width:100%;height:100%;object-fit:cover}
+.screen-label{padding:.75rem 1rem;font-size:.8125rem;font-weight:500;color:var(--ink)}
+.screen-sub{padding:0 1rem .75rem;font-size:.75rem;color:var(--ink3)}
+
+/* RESULTS */
+.result-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:580px){.result-row{grid-template-columns:1fr}}
+.result-item{
+  display:flex;align-items:flex-start;gap:.75rem;
+  padding:1rem 1.125rem;
+  background:var(--white);border:1px solid var(--border2);border-radius:12px;
+}
+.result-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--orange);flex-shrink:0;margin-top:.45rem;
+}
+.result-text{font-size:.875rem;color:var(--ink3);line-height:1.7}
+.result-text strong{color:var(--ink);font-weight:500}
+
+/* TECH STACK */
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:1rem}
+@media(max-width:720px){.stack-grid{grid-template-columns:1fr 1fr}}
+.stack-item{
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;padding:1rem 1.125rem;
+}
+.stack-category{font-size:.5875rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#7A766E;margin-bottom:.5rem;display:block}
+.stack-tools{font-size:.8125rem;color:#C4C0B7;line-height:1.8}
+.stack-tools strong{color:var(--white);font-weight:500}
+
+/* AUTHOR */
+.author-strip{
+  display:flex;align-items:center;gap:1.25rem;
+  padding:1.5rem;background:var(--orange-bg);
+  border:1px solid var(--orange-border);border-radius:14px;
+  margin-top:2rem;
+}
+.author-avatar{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--orange);display:flex;align-items:center;
+  justify-content:center;font-size:1.125rem;font-weight:600;
+  color:var(--white);flex-shrink:0;font-family:'DM Serif Display',serif;
+}
+.author-name{font-size:.9375rem;font-weight:600;color:var(--ink)}
+.author-role{font-size:.8125rem;color:var(--orange-text)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* FOOTER */
+footer{
+  background:var(--ink);
+  padding:2rem clamp(1rem,4vw,3rem);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-left{display:flex;align-items:center;gap:.75rem}
+.footer-brand{font-size:.875rem;font-weight:600;color:var(--white)}
+.footer-brand span{color:var(--orange)}
+.footer-sep{width:1px;height:16px;background:#444441}
+.footer-text{font-size:.8125rem;color:#7A766E}
+.footer-right{font-size:.8125rem;color:#7A766E}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <span class="nav-brand"><span>Swadhaar</span> FinAccess</span>
+    <div class="nav-sep"></div>
+    <span style="font-size:.8rem;color:var(--ink3)">SamriddhiAI Case Study</span>
+  </div>
+  <div class="nav-right">
+    <span class="nav-tag">Pilot · 2026</span>
+    <a href="#architecture" class="nav-btn">
+      View architecture
+      <svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9L9 2M5 2h4v4"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badges">
+      <span class="badge badge-orange badge-pulse">Live pilot</span>
+      <span class="badge badge-orange">RAG + LLM</span>
+      <span class="badge badge-orange">Multilingual AI</span>
+      <span class="badge badge-dark">Rural India · Tier 2/3/4</span>
+    </div>
+    <h1>AI-powered financial planning<br>for <em>rural India</em></h1>
+    <p class="hero-sub">SamriddhiAI is a personalised financial planning system built for Swadhaar FinAccess — combining Retrieval-Augmented Generation, large language models, and machine learning to deliver tailored financial advice to underserved rural households in Bihar, Jharkhand, Madhya Pradesh, and Maharashtra in English, Hindi, and Marathi.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Synthetic users</span>
+        <span class="meta-value">10K</span>
+        <span class="meta-desc">Training profiles generated</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">AI agents</span>
+        <span class="meta-value">3</span>
+        <span class="meta-desc">CrewAI pipeline</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Govt schemes</span>
+        <span class="meta-value">101</span>
+        <span class="meta-desc">RAG knowledge chunks</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Languages</span>
+        <span class="meta-value">3</span>
+        <span class="meta-desc">EN · HI · MR</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROBLEM STATEMENT -->
+<section class="section section-white reveal">
+  <div class="inner">
+    <p class="eyebrow">Problem statement</p>
+    <h2>Financial exclusion at scale — <em>a crisis hiding in plain sight</em></h2>
+    <div class="highlight">
+      <p>Over <strong>600 million Indians</strong> in rural Tier 2/3/4 areas have no access to structured financial planning. A qualified financial advisor charges ₹2,000–5,000 per session — inaccessible to a farmer earning ₹12,000 a month. The result: uninformed decisions, moneylender dependency, and zero retirement safety nets.</p>
+    </div>
+    <div class="cards-grid cards-3">
+      <div class="info-card">
+        <div class="card-icon">🏦</div>
+        <div class="card-title">No advisor access</div>
+        <p>Formal financial advisors are concentrated in Tier 1 cities. Rural households rely on word-of-mouth or predatory moneylenders for financial decisions.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">📋</div>
+        <div class="card-title">Scheme awareness gap</div>
+        <p>400+ government schemes like PM-KISAN, PMJJBY, and Mudra Loan exist — but most eligible rural households have never heard of them or know how to apply.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">🌐</div>
+        <div class="card-title">Language barrier</div>
+        <p>Financial tools are built in English for urban users. The Tier 2/3/4 audience needs advice in Hindi, Marathi, and regional languages — delivered in plain terms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOLUTION -->
+<section class="section section-grey reveal">
+  <div class="inner">
+    <p class="eyebrow">Our solution</p>
+    <h2>SamriddhiAI — a conversational financial advisor powered by RAG and LLMs</h2>
+    <p class="body">Instead of a static rule-based recommender, SamriddhiAI uses a three-layer AI pipeline: a machine learning layer that profiles the user, a RAG layer that retrieves relevant government scheme information, and an LLM layer that reasons over both to generate a personalised, explainable financial plan — delivered in the user's chosen language.</p>
+    <div class="cards-grid cards-2">
+      <div class="info-card orange-tint">
+        <div class="card-label">What makes it different</div>
+        <div class="card-title">Not just a chatbot — a grounded advisor</div>
+        <p>Every recommendation is retrieved from a verified knowledge base of government schemes and SEBI/NABARD data — eliminating hallucination and ensuring accurate, up-to-date advice.</p>
+      </div>
+      <div class="info-card green-tint">
+        <div class="card-label">Real impact</div>
+        <div class="card-title">Built for Bharat, not for metros</div>
+        <p>Designed around realistic rural personas — seasonal farmers, daily wage workers, SHG members. Advice is contextualised around moneylender debt, gold assets, livestock, and local government schemes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" class="section section-white reveal">
+  <div class="inner">
+    <p class="eyebrow">Technical architecture</p>
+    <h2>Nine-stage end-to-end pipeline</h2>
+    <p class="body">From raw synthetic data to a deployed Streamlit application — every stage was built, validated, and tested iteratively.</p>
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Synthetic data generation</h3>
+          <p>10,000 realistic rural user profiles generated across Bihar, Jharkhand, Madhya Pradesh, and Maharashtra — with state-level income distributions, location-type multipliers (Rural/Semi-urban/Tribal), and 35 demographic, financial, and behavioural columns.</p>
+          <div class="step-tech"><span class="tech-chip">pandas</span><span class="tech-chip">numpy</span><span class="tech-chip">Faker</span><span class="tech-chip">STATE_CONFIG</span></div>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Exploratory data analysis</h3>
+          <p>Distribution analysis across health scores, income bands, insurance gaps, and debt levels — revealing that 48% of users are uninsured and 42.7% are in debt stress. EDA charts saved to Google Drive for reference.</p>
+          <div class="step-tech"><span class="tech-chip">matplotlib</span><span class="tech-chip">seaborn</span><span class="tech-chip">plotly</span></div>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>NCFE-aligned health scoring</h3>
+          <p>A six-dimension financial health score (0–100) built on the National Centre for Financial Education framework — covering savings behaviour, debt management, insurance coverage, investment planning, financial resilience, and goal orientation.</p>
+          <div class="step-tech"><span class="tech-chip">d1_savings</span><span class="tech-chip">d2_debt</span><span class="tech-chip">d3_insurance</span><span class="tech-chip">d4_investment</span><span class="tech-chip">d5_resilience</span><span class="tech-chip">d6_goal</span></div>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Feature engineering</h3>
+          <p>21 derived features added: debt-to-income ratio, savings rate, DTI category, savings category, 8 scheme eligibility flags (PMJJBY, PMSBY, PM-KISAN, APY, Mudra, PM Awas, SSY, KCC), risk appetite, and user segment.</p>
+          <div class="step-tech"><span class="tech-chip">feature_engineering.py</span><span class="tech-chip">scikit-learn</span></div>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h3>ML model training</h3>
+          <p>XGBoost risk classifier trained on 14 features to predict risk appetite (Very low/Low/Moderate) — achieving 100% accuracy on synthetic test set. K-Means clustering (K=5, elbow method) produced 5 financial personas: Stable Earner, Debt Burdened, Critically Vulnerable, Debt Trapped, Frugal Saver.</p>
+          <div class="step-tech"><span class="tech-chip">xgboost</span><span class="tech-chip">KMeans</span><span class="tech-chip">StandardScaler</span><span class="tech-chip">PCA</span></div>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">06</div>
+        <div class="step-content">
+          <h3>RAG knowledge base</h3>
+          <p>Government scheme pages scraped from myscheme.gov.in, jansuraksha.gov.in, and mudra.org.in — chunked into 512-token passages, embedded using paraphrase-multilingual-MiniLM-L12-v2, and stored in a persistent ChromaDB vector store with 101 scheme chunks.</p>
+          <div class="step-tech"><span class="tech-chip">ChromaDB</span><span class="tech-chip">sentence-transformers</span><span class="tech-chip">BeautifulSoup</span><span class="tech-chip">LangChain</span></div>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">07</div>
+        <div class="step-content">
+          <h3>Three-agent LLM pipeline</h3>
+          <p>CrewAI orchestrates three sequential agents: Profile Analyst (reads user profile, identifies vulnerabilities), Scheme Retriever (multi-query RAG retrieval, eligibility-aware filtering), and Plan Generator (Hinglish financial plan with 5 action steps, budget breakdown, and 12-month goal tracker).</p>
+          <div class="step-tech"><span class="tech-chip">CrewAI</span><span class="tech-chip">Groq</span><span class="tech-chip">LLaMA-3.3-70B</span><span class="tech-chip">agents.py</span></div>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">08</div>
+        <div class="step-content">
+          <h3>SQLite persistence layer</h3>
+          <p>Three-table SQLite database stores user profiles (64 columns), generated plans (Agent 1/2/3 outputs), and chat history — enabling returning user detection via phone number and session continuity across Streamlit restarts.</p>
+          <div class="step-tech"><span class="tech-chip">SQLite</span><span class="tech-chip">database.py</span><span class="tech-chip">pickle</span></div>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">09</div>
+        <div class="step-content">
+          <h3>Streamlit application</h3>
+          <p>A production-ready app with language toggle (EN/HI/MR), 5-step onboarding form, real-time feature engineering, K-Means cluster prediction, AI plan generation with Devanagari Hindi/Marathi output, and a password-protected admin dashboard.</p>
+          <div class="step-tech"><span class="tech-chip">streamlit</span><span class="tech-chip">app.py</span><span class="tech-chip">Swadhaar branding</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DATA -->
+<section class="section section-grey reveal">
+  <div class="inner">
+    <p class="eyebrow">Data layer</p>
+    <h2>Synthetic data grounded in real-world distributions</h2>
+    <p class="body">Since real personal financial data carries strict privacy constraints under India's DPDP Act 2023, we generated 10,000 synthetic user profiles using NSSO household survey distributions as reference ranges — with meaningful differentiation across states and location types.</p>
+    <div class="stat-strip">
+      <div class="stat-cell">
+        <span class="stat-num">55</span>
+        <span class="stat-label">Columns per user profile</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">4</span>
+        <span class="stat-label">States with distinct income profiles</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">48%</span>
+        <span class="stat-label">Users with no insurance coverage</span>
+      </div>
+    </div>
+    <table class="schema-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Key columns</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Demographics</td>
+          <td>age, gender, state, district, location_type, category, education</td>
+          <td>Scheme eligibility + recommendation context</td>
+        </tr>
+        <tr>
+          <td>Income</td>
+          <td>occupation, monthly_income, income_type, secondary_income</td>
+          <td>Surplus calculation + risk profiling</td>
+        </tr>
+        <tr>
+          <td>Assets</td>
+          <td>land_acres, gold_grams, bank_savings, livestock_value</td>
+          <td>NCFE resilience score + net worth</td>
+        </tr>
+        <tr>
+          <td>Liabilities</td>
+          <td>formal_loan_amt, informal_loan_amt, total_debt, monthly_emi</td>
+          <td>DTI calculation + Mudra loan eligibility</td>
+        </tr>
+        <tr>
+          <td>NCFE scores</td>
+          <td>health_score, d1–d6 dimensions</td>
+          <td>Risk appetite derivation + segmentation</td>
+        </tr>
+        <tr>
+          <td>Derived features</td>
+          <td>dti_category, savings_rate, risk_appetite, user_segment, cluster_persona</td>
+          <td>ML model inputs + agent prompts</td>
+        </tr>
+        <tr>
+          <td>Eligibility flags</td>
+          <td>elig_pmjjby, elig_pmsby, elig_pm_kisan, elig_apy, elig_mudra, elig_kcc</td>
+          <td>Hard guardrails for scheme recommendations</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ML MODELS -->
+<section class="section section-white reveal">
+  <div class="inner">
+    <p class="eyebrow">Machine learning</p>
+    <h2>Risk classification and learner segmentation</h2>
+    <div class="cards-grid cards-2" style="margin-bottom:2rem">
+      <div class="info-card">
+        <div class="card-label">Model 1 — XGBoost classifier</div>
+        <div class="card-title">Risk appetite prediction</div>
+        <p>Trained on 14 financial features to classify users into Very low / Low / Moderate risk appetite. Feature importance revealed health_score (59%) and savings_rate (15%) as dominant predictors. 100% accuracy on held-out synthetic test set.</p>
+        <div class="step-tech" style="margin-top:.75rem"><span class="tech-chip">14 features</span><span class="tech-chip">200 estimators</span><span class="tech-chip">F1 = 1.00</span></div>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Model 2 — K-Means clustering</div>
+        <div class="card-title">Financial persona discovery</div>
+        <p>Elbow method identified K=5 as optimal. PCA visualisation confirmed well-separated clusters for Critically Vulnerable and Debt Trapped users — validating that K-Means adds segmentation signal beyond the rule-based user_segment column.</p>
+        <div class="step-tech" style="margin-top:.75rem"><span class="tech-chip">K=5</span><span class="tech-chip">17 features</span><span class="tech-chip">StandardScaler</span></div>
+      </div>
+    </div>
+    <p class="eyebrow" style="margin-bottom:.75rem">Five financial personas discovered</p>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <span class="persona-emoji">🏡</span>
+        <div class="persona-name">Stable Earner</div>
+        <div class="persona-desc">High income, low debt, good savings rate. Maharashtra-dominant.</div>
+      </div>
+      <div class="persona-card">
+        <span class="persona-emoji">⚖️</span>
+        <div class="persona-name">Debt Burdened</div>
+        <div class="persona-desc">Moderate income, high formal + informal debt eating surplus.</div>
+      </div>
+      <div class="persona-card">
+        <span class="persona-emoji">🆘</span>
+        <div class="persona-name">Critically Vulnerable</div>
+        <div class="persona-desc">Lowest income, extreme debt, zero savings. Immediate intervention needed.</div>
+      </div>
+      <div class="persona-card">
+        <span class="persona-emoji">🔴</span>
+        <div class="persona-name">Debt Trapped</div>
+        <div class="persona-desc">Slightly better income but highest debt burden. Bihar/Jharkhand dominant.</div>
+      </div>
+      <div class="persona-card">
+        <span class="persona-emoji">💰</span>
+        <div class="persona-name">Frugal Saver</div>
+        <div class="persona-desc">Modest income, near-zero debt, disciplined saving behaviour.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AGENTS -->
+<section class="section section-dark reveal">
+  <div class="inner">
+    <p class="eyebrow eyebrow-dark">AI agent pipeline</p>
+    <h2 class="on-dark">Three CrewAI agents — one personalised plan</h2>
+    <p class="body on-dark">Each agent runs sequentially — the output of Agent 1 becomes context for Agent 2, and both feed Agent 3. Multi-query RAG retrieval ensures debt-related and insurance-related schemes are always retrieved independently, then deduplicated.</p>
+    <div class="agent-grid">
+      <div class="agent-card">
+        <div class="agent-badge">Agent 1</div>
+        <h3>Profile Analyst</h3>
+        <p>Reads all 64 user columns, identifies key vulnerabilities (debt, insurance gaps, zero savings), computes NCFE health assessment, and outputs a structured financial situation summary.</p>
+      </div>
+      <div class="agent-card">
+        <div class="agent-badge">Agent 2</div>
+        <h3>Scheme Retriever</h3>
+        <p>Runs two parallel ChromaDB queries — one for insurance/savings schemes, one for debt/loan schemes. Deduplicates results. Filters by eligibility flags. Returns top 3 grounded scheme recommendations with exact benefit amounts.</p>
+      </div>
+      <div class="agent-card">
+        <div class="agent-badge">Agent 3</div>
+        <h3>Plan Generator</h3>
+        <p>Combines profile analysis + scheme recommendations to generate a 5-step Hinglish action plan with monthly budget breakdown, 12-month goal tracker, and a motivational closing message — in the user's selected language.</p>
+      </div>
+    </div>
+    <div class="cards-grid cards-2" style="margin-top:1.5rem">
+      <div class="info-card dark-card">
+        <div class="card-label on-dark">LLM</div>
+        <div class="card-title on-dark">Groq · LLaMA 3.3 70B Versatile</div>
+        <p class="on-dark">Free tier, 6,000 requests/day, strong Hindi/English bilingual reasoning, structured JSON output — ideal for pilot-scale deployment.</p>
+      </div>
+      <div class="info-card dark-card">
+        <div class="card-label on-dark">Vector store</div>
+        <div class="card-title on-dark">ChromaDB · 101 scheme chunks</div>
+        <p class="on-dark">Persistent local ChromaDB on Google Drive. Multilingual embeddings via paraphrase-multilingual-MiniLM-L12-v2 supporting Hindi and Marathi queries natively.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- UI SCREENS -->
+<section class="section section-white reveal">
+  <div class="inner">
+    <p class="eyebrow">User interface</p>
+    <h2>Five screens — onboarding to personalised plan</h2>
+    <p class="body">Built with Streamlit in the Swadhaar FinAccess brand identity — white background, orange primary, warm off-white surface. Designed for both web and mobile with a language toggle on every screen.</p>
+    <div class="screens-grid">
+      <div class="screen-card">
+        <div class="screen-img">
+          <!-- Replace src with actual screenshot -->
+          <img src="screen_1_placeholder.png" alt="Language toggle + phone entry screen" onerror="this.parentElement.innerHTML='📱<br><br>Screen 1<br>Language toggle +<br>Phone entry'">
+        </div>
+        <div class="screen-label">Language toggle + Login</div>
+        <div class="screen-sub">EN / हिंदी / मराठी selection with phone-based returning user detection</div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-img">
+          <img src="screen_2_placeholder.png" alt="5-step onboarding form" onerror="this.parentElement.innerHTML='📋<br><br>Screen 2<br>5-step onboarding form'">
+        </div>
+        <div class="screen-label">5-step onboarding</div>
+        <div class="screen-sub">Personal → Income → Family → Assets → Goals with 18 mandatory fields</div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-img">
+          <img src="screen_3_placeholder.png" alt="Dashboard with health score and scheme flags" onerror="this.parentElement.innerHTML='📊<br><br>Screen 3<br>Financial health dashboard'">
+        </div>
+        <div class="screen-label">Financial health dashboard</div>
+        <div class="screen-sub">Health score, risk appetite, cluster persona, scheme eligibility flags</div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-img">
+          <img src="screen_4_placeholder.png" alt="AI plan generation" onerror="this.parentElement.innerHTML='🤖<br><br>Screen 4<br>Generate my plan'">
+        </div>
+        <div class="screen-label">AI plan generation</div>
+        <div class="screen-sub">Agent 1→2→3 pipeline triggered on-demand with spinner feedback</div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-img">
+          <img src="screen_5_placeholder.png" alt="Personalised financial plan in Hindi" onerror="this.parentElement.innerHTML='📄<br><br>Screen 5<br>Personalised plan in Hindi'">
+        </div>
+        <div class="screen-label">Plan in Devanagari Hindi</div>
+        <div class="screen-sub">Profile analysis · Scheme recommendations · Action plan in 3 tabs</div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-img">
+          <img src="screen_6_placeholder.png" alt="Admin dashboard" onerror="this.parentElement.innerHTML='⚙️<br><br>Screen 6<br>Admin dashboard'">
+        </div>
+        <div class="screen-label">Admin dashboard</div>
+        <div class="screen-sub">Password-protected · Segment distribution · Top issues · User table</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESULTS -->
+<section class="section section-grey reveal">
+  <div class="inner">
+    <p class="eyebrow">Key outcomes</p>
+    <h2>What the pilot delivered</h2>
+    <div class="result-row">
+      <div class="result-item">
+        <div class="result-dot"></div>
+        <div class="result-text"><strong>End-to-end AI pipeline working</strong> — form submission to Devanagari Hindi financial plan generated in under 2 minutes via Groq + CrewAI</div>
+      </div>
+      <div class="result-item">
+        <div class="result-dot"></div>
+        <div class="result-text"><strong>NCFE-aligned financial scoring</strong> — six-dimension health score grounded in India's national financial literacy framework, not custom heuristics</div>
+      </div>
+    </div>
+    <div class="result-row">
+      <div class="result-item">
+        <div class="result-dot"></div>
+        <div class="result-text"><strong>Multilingual AI responses</strong> — LLM outputs enforced in Devanagari Hindi and Marathi via strict prompt-level language instructions with no foreign language contamination</div>
+      </div>
+      <div class="result-item">
+        <div class="result-dot"></div>
+        <div class="result-text"><strong>Hallucination-grounded recommendations</strong> — all scheme advice retrieved from verified ChromaDB knowledge base, not LLM general knowledge</div>
+      </div>
+    </div>
+    <div class="result-row">
+      <div class="result-item">
+        <div class="result-dot"></div>
+        <div class="result-text"><strong>Realistic synthetic dataset</strong> — 10,000 users with meaningful state-level and tribal/rural/semi-urban differentiation validated through EDA and visual PCA</div>
+      </div>
+      <div class="result-item">
+        <div class="result-dot"></div>
+        <div class="result-text"><strong>Production-ready architecture</strong> — modular Python files (app.py, agents.py, database.py, feature_engineering.py, ml_models.py) ready for Streamlit Community Cloud deployment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECH STACK -->
+<section class="section section-dark reveal">
+  <div class="inner">
+    <p class="eyebrow eyebrow-dark">Technology stack</p>
+    <h2 class="on-dark">Full pilot stack</h2>
+    <div class="stack-grid">
+      <div class="stack-item">
+        <span class="stack-category">Data & ML</span>
+        <div class="stack-tools"><strong>pandas</strong> · numpy · scikit-learn · <strong>XGBoost</strong> · KMeans · Faker · pickle</div>
+      </div>
+      <div class="stack-item">
+        <span class="stack-category">RAG & embeddings</span>
+        <div class="stack-tools"><strong>ChromaDB</strong> · sentence-transformers · paraphrase-multilingual-MiniLM · BeautifulSoup</div>
+      </div>
+      <div class="stack-item">
+        <span class="stack-category">LLM & agents</span>
+        <div class="stack-tools"><strong>CrewAI</strong> · Groq API · <strong>LLaMA 3.3 70B</strong> · LangChain · litellm · pydantic</div>
+      </div>
+      <div class="stack-item">
+        <span class="stack-category">Application</span>
+        <div class="stack-tools"><strong>Streamlit</strong> · SQLite · python-dotenv · ngrok · Google Colab</div>
+      </div>
+    </div>
+    <div class="author-strip">
+      <div class="author-avatar">AR</div>
+      <div>
+        <div class="author-name">Ankur Ratwaya</div>
+        <div class="author-role">Technical Lead · SamriddhiAI Pilot · Swadhaar FinAccess · 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <span class="footer-brand"><span>Swadhaar</span> FinAccess</span>
+    <div class="footer-sep"></div>
+    <span class="footer-text">SamriddhiAI · AI Financial Planner · Pilot 2026</span>
+  </div>
+  <div class="footer-right">Built by Ankur Ratwaya</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); }
+  });
+}, { threshold: 0.05 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
